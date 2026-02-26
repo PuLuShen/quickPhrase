@@ -7,5 +7,5 @@ quickPhrase快捷短语
 
 
 
-Uploading compressed_kk 2026-02-15 21-32-04.mp4…
+https://github.com/user-attachments/assets/78fe4ba0-c302-4a5f-aae5-7ed8db399dd8
 
