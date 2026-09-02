@@ -1,0 +1,9 @@
+dist/
+node_modules/
+src-tauri/
+playwright-report/
+test-results/
+.vite/
+vite.config.js
+uno.config.ts
+playwright.config.js

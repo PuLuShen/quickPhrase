@@ -1,0 +1,237 @@
+.table-header {
+  background: var(--button-bg);
+  color: var(--accent-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.table-row {
+  color: var(--list-fg);
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs-m);
+  font-size: var(--font-size-base);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius);
+  background: var(--button-bg);
+  border: 1px solid var(--border-color);
+  color: var(--fg-color);
+  transition: background-color var(--transition-normal), border-color var(--transition-normal), color var(--transition-normal), transform var(--transition-normal);
+  flex-shrink: 0;
+}
+
+.back-button:hover {
+  background: var(--hover-color);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.back-button:active {
+  transform: scale(0.98);
+}
+
+/* ============================================================
+ * Reka UI 组件主题覆盖
+ *
+ * 设计原则：
+ * - HSL 变量统一后，shadcn-vue 组件通过 UnoCSS 工具类（bg-popover 等）
+ *   自动获取正确的主题色，无需全局 !important 覆盖。
+ * - 此处仅保留少量"语义不同于 shadcn 默认"的覆盖，通过提高选择器
+ *   特异性（body 前缀或属性组合）来胜过 UnoCSS 工具类，不使用 !important。
+ * - 已移除的规则：.label、.select-*、.slider-*、.dialog-title 等选择器
+ *   从未匹配 Reka 渲染的 DOM（Reka 使用工具类，非语义类名），属死代码。
+ * - 已移除的 .button 覆盖：原先强制所有按钮变体为同一颜色，破坏了
+ *   shadcn Button 的 variant 系统。
+ * ============================================================ */
+
+/* 标签页列表：用 card 背景（白）替代 shadcn 默认的 muted（浅灰）
+ * body 前缀使特异性 (0,1,1) > 工具类 (0,1,0) */
+body .tabs-list {
+  background: var(--button-bg);
+  border: 1px solid var(--border-color);
+}
+
+/* 开关圆形滑块：关闭态用前景色（深色），开启态用白色
+ * 特异性 (0,1,1) 已高于工具类 (0,1,0)，无需 !important */
+[role="switch"] > span {
+  background: var(--text-primary);
+}
+
+[role="switch"][data-state="checked"] > span {
+  background: var(--white);
+}
+
+/* 对话框底栏：添加顶部分隔线与浅色背景
+ * 默认用 --list-bg（popover 背景）；FullscreenDialog 覆盖为 --bg-color 与内容区一致
+ * 适用于 <div class="dialog-footer">（见 DialogFooter.vue / LoginDialog.vue） */
+.dialog-footer {
+  background: var(--list-bg);
+  border-top: 1px solid var(--border-color);
+}
+
+/* 全局文本颜色：仅设置 body，子元素通过继承获取 */
+body {
+  color: var(--text-primary);
+}
+
+/* 暗黑主题通过 CSS 变量切换 --text-primary，无需重复定义元素选择器 */
+
+/* 标签页选中状态：所有主题统一使用主色半透明覆盖层 */
+.tabs-trigger[data-state="active"],
+.reka-tabs-trigger[data-state="active"],
+[class*="tabs-trigger"][data-state="active"] {
+  background: var(--active-overlay-color);
+}
+
+/* 设置页面容器：通过继承传递颜色 */
+.settings-dialog,
+.settings-content,
+.settings-group,
+.settings-form,
+.form-item-with-margin {
+  color: var(--text-primary);
+}
+
+/* 标签页内容容器：通过继承传递颜色 */
+.tabs-content, .reka-tabs-content, [class*="tabs-content"] {
+  color: var(--text-primary);
+}
+
+/* ===== 公共组件类（从各业务组件抽取，避免重复定义）===== */
+
+/* 图标按钮：基础尺寸 28px，小尺寸通过 .icon-btn-sm 覆盖 */
+.icon-btn {
+  width: var(--icon-btn-size);
+  height: var(--icon-btn-size);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  border-radius: var(--border-radius-small);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  color: var(--fg-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.icon-btn:hover {
+  background-color: var(--hover-color);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.icon-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* 键盘焦点指示：替代浏览器默认 outline，确保在自定义背景色上仍清晰可见 */
+.icon-btn:focus-visible {
+  outline: var(--border-width-thick) solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.icon-btn-sm {
+  width: var(--icon-btn-size-sm);
+  height: var(--icon-btn-size-sm);
+}
+
+/* 面板头部 */
+.panel-header {
+  height: var(--panel-header-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.panel-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.panel-buttons {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+/* 表单项容器 */
+.form-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs-m);
+}
+
+/* 配额提示：BatchAddDialog/CategoryDialog/PhraseDialog 复用
+ * margin 由各组件按需覆盖（margin-bottom / margin-top）*/
+.quota-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs-m);
+  font-size: var(--font-size-md);
+  color: var(--text-muted);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--hover-color);
+  border-radius: var(--border-radius);
+}
+
+/* 通用页面容器（用于 views 占位页面）*/
+.page-container {
+  padding: var(--spacing-lg-m);
+}
+
+/* 等宽字体工具类 */
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* 文本截断工具类：单行省略号
+ * 使用方式：<span class="text-truncate">长文本</span>
+ * 替代各组件重复的 overflow:hidden + text-overflow:ellipsis + white-space:nowrap 三件套 */
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== 状态色工具类（替代硬编码 Tailwind 颜色，支持主题切换）===== */
+
+/* Tag 组件状态色 */
+.tag-success {
+  background-color: var(--success-color);
+  color: var(--success-foreground);
+}
+.tag-success:hover {
+  opacity: 0.8;
+}
+.tag-warning {
+  background-color: var(--warning-color);
+  color: var(--warning-foreground);
+}
+.tag-warning:hover {
+  opacity: 0.8;
+}
+
+/* Toast 图标颜色 */
+.toast-icon-success { color: var(--success-color); }
+.toast-icon-warning { color: var(--warning-color); }
+.toast-icon-error { color: var(--danger-color); }
+.toast-icon-info { color: var(--accent-color); }
+
+/* Toast 进度条颜色 */
+.toast-bar-success { background-color: var(--success-color); }
+.toast-bar-warning { background-color: var(--warning-color); }
+.toast-bar-error { background-color: var(--danger-color); }
+.toast-bar-info { background-color: var(--accent-color); }
+
+/* 对话框遮罩层：替代 bg-black/80 硬编码
+ * 通过 .dialog-overlay 类在 DialogContent 中显式添加 */
+.dialog-overlay {
+  background-color: var(--overlay-color);
+}

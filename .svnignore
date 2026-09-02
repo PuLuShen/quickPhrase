@@ -1,0 +1,48 @@
+# 构建产物
+dist/
+dist-ssr/
+*.local
+build/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# 依赖包
+node_modules/
+
+# Tauri
+src-tauri/target/
+
+# 临时文件
+*.log
+*.tmp
+*.temp
+check_*.txt
+full_check.txt
+check_*.log
+err*.log
+
+# 编辑器文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# 系统文件
+Thumbs.db
+.DS_Store
+
+# 测试与构建产物
+playwright-report/
+test-results/
+.vite/
+
+# 分析报告（临时）
+layout-analysis-report.md
+page-analysis-report.md
+cleanup-report.md

@@ -1,0 +1,17 @@
+# Clippy 配置
+# 文档：https://doc.rust-lang.org/clippy/configuration.html
+
+# 复杂度过高的函数告警阈值（默认 25）
+cognitive-complexity-threshold = 30
+
+# 单个枚举的变体数量上限（超出会告警 type_variant_count）
+enum-variant-size-threshold = 12
+
+# 过长函数告警阈值（行数）
+too-many-arguments-threshold = 8
+
+# 单个类型上 impl 块数量上限
+too-many-lines-threshold = 200
+
+# 字面量中允许的 too_long 检查（不强制）
+literal-representation-threshold = 1000

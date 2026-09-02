@@ -1,0 +1,58 @@
+/* ============================================================
+ * 全局统一滚动条样式（唯一来源）
+ *
+ * 所有可滚动区域（列表、文本域、代码块、对话框内容等）统一使用
+ * 此样式；各组件不得再自定义 ::-webkit-scrollbar 覆盖，避免不一致。
+ * 颜色通过 themes.css 的 --scrollbar-track/thumb/thumb-hover 变量
+ * 跟随主题自动切换。
+ * ============================================================ */
+
+/* Firefox 滚动条样式 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb, #64748b) var(--scrollbar-track, #1e293b);
+}
+
+/* Webkit 滚动条样式 (Chrome, Safari, Edge, WebView2) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track, #1e293b);
+  border-radius: var(--border-radius-small);
+}
+
+::-webkit-scrollbar-track-piece {
+  background-color: var(--scrollbar-track, #1e293b);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, #64748b);
+  border-radius: var(--border-radius-small);
+  /* 内缩 2px 形成细条视觉效果，与 Firefox thin 宽度观感一致 */
+  border: 2px solid var(--scrollbar-track, #1e293b);
+  min-width: 28px;
+  min-height: 28px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover, #94a3b8);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--scrollbar-thumb-hover, #94a3b8);
+}
+
+/* 横向 + 纵向滚动条交汇处 */
+::-webkit-scrollbar-corner {
+  background: var(--scrollbar-track, #1e293b);
+}
+
+/* 隐藏 WebView2 可能绘制为白色方块的原生滚动箭头。 */
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}

@@ -1,0 +1,72 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# 临时检查/分析产物
+check_*.txt
+full_check.txt
+check_*.log
+err*.log
+
+# 本地开发文档，不上传仓库
+/docs/
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# 环境变量、凭证与代码签名文件
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# QuickPhrase 运行时数据（程序在可执行文件同级目录创建）
+# 无论 exe 被临时复制到仓库哪一级目录，都忽略其同级生成的 QuickPhrase 数据目录
+QuickPhrase/
+/config.json
+/backups/
+/logs/
+/auth/
+quick_phrase_backup_*.json
+
+# Tauri
+src-tauri/target
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Build
+build
+*.exe
+*.dll
+*.so
+*.dylib
+
+# 测试与构建产物
+playwright-report/
+test-results/
+.vite/
+
+# 调试截图与临时产物
+screenshots/
+*.tmp
+*.temp

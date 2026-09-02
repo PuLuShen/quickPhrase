@@ -1,0 +1,5 @@
+# Rust 代码格式化配置
+# 文档：https://rust-lang.github.io/rustfmt/
+
+edition = "2021"
+max_width = 100

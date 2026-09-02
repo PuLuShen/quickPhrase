@@ -1,0 +1,84 @@
+.app {
+  height: 100vh;
+  width: 100vw;
+  min-width: 320px;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.border-frame {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 60px var(--shadow-color);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+}
+
+.title-bar {
+  background: var(--button-bg);
+  border-top-left-radius: var(--border-radius);
+  border-top-right-radius: var(--border-radius);
+}
+
+.app-title {
+  color: var(--fg-color);
+}
+
+.content-area {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.splitter {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.category-panel {
+  background: var(--list-bg);
+  border: 1px solid var(--border-color);
+  border-right: none;
+}
+
+.category-panel .panel-header {
+  background: var(--button-bg);
+}
+
+.category-panel .panel-title {
+  color: var(--accent-color);
+}
+
+.category-item {
+  color: var(--list-fg);
+}
+
+.phrase-panel {
+  background: var(--list-bg);
+  border: 1px solid var(--border-color);
+}
+
+.phrase-panel .panel-header {
+  background: var(--button-bg);
+}
+
+.phrase-panel .panel-title {
+  color: var(--accent-color);
+}
+
+/* .status-bar 基础样式与 .status-bar .status-item 已移至 StatusBar.vue scoped
+ * 仅保留 .status-bar .status-hint（StatusBar.vue 未定义此子选择器） */
+.status-bar .status-hint {
+  margin-left: auto;
+  color: var(--button-fg);
+  font-size: var(--font-size-xs);
+}

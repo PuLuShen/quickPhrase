@@ -1,0 +1,7 @@
+dist/
+node_modules/
+src-tauri/
+playwright-report/
+test-results/
+.vite/
+package-lock.json

@@ -1,0 +1,68 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "快捷短语",
+  "version": "2.0.0",
+  "identifier": "com.quickphrase.app",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "快捷短语",
+        "width": 500,
+        "height": 600,
+        "minWidth": 400,
+        "minHeight": 650,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "visible": true,
+        "focus": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: data: https://*; style-src 'self' 'unsafe-inline'; script-src 'self'",
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "allow": ["$APPDATA/**", "$APPLOCALDATA/**", "$RESOURCE/**", "$HOME/.quickphrase/**"]
+        }
+      }
+    }
+  },
+  "bundle": {
+    "active": false,
+    "publisher": "QuickPhrase",
+    "category": "Utility",
+    "shortDescription": "快速输入常用短语的桌面应用",
+    "longDescription": "一个基于 Tauri + Vue 3 的快速短语输入工具，支持文本/图片/文件/快捷键/网页/应用等多种短语类型。",
+    "copyright": "© 2024 QuickPhrase",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "perMachine"
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "10.15"
+    },
+    "linux": {
+      "deb": {
+        "depends": ["libgtk-3-0", "libwebkit2gtk-4.1-0", "librsvg2"]
+      }
+    }
+  }
+}

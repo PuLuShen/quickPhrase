@@ -1,0 +1,513 @@
+/* ============================================================
+ * 主题变量定义
+ *
+ * 设计原则：HSL 变量为唯一真相源，hex 变量作为别名引用 HSL 变量。
+ * - shadcn-vue (Reka UI) 组件直接使用 HSL 变量（如 hsl(var(--primary))）
+ * - 业务组件可使用 hex 别名（如 var(--accent-color)）以保持可读性
+ * - 每个主题只需覆盖 HSL 变量，hex 别名通过 CSS 变量继承自动更新
+ * ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* === HSL 色彩变量（默认采用 dark 主题值，无 theme class 时即为暗色） === */
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+  --card: 217 33% 17%;
+  --card-foreground: 210 40% 98%;
+  --popover: 217 33% 17%;
+  --popover-foreground: 214 32% 91%;
+  --primary: 213 94% 68%;
+  --primary-foreground: 222 47% 11%;
+  --secondary: 217 33% 17%;
+  --secondary-foreground: 213 27% 84%;
+  --muted: 215 25% 27%;
+  --muted-foreground: 215 20% 72%;
+  --accent: 215 19% 35%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 72% 48%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 215 25% 27%;
+  --input: 215 25% 27%;
+  --ring: 213 94% 68%;
+
+  /* === 扩展 HSL 变量（项目特有语义，无 shadcn 对应） === */
+  --primary-hover: 217 91% 60%;           /* 主色悬停态 */
+  --accent-soft: 224 64% 33%;             /* 主色浅底（选中态/高亮背景） */
+  --accent-soft-foreground: 0 0% 100%;    /* 主色浅底上的文字 */
+  --border-light: 215 19% 35%;            /* 更轻的边框色 */
+  --secondary-text: 214 32% 91%;          /* 次级文字色（介于 foreground 与 muted-foreground 之间） */
+  --destructive-hover: 0 72% 48%;         /* 危险色悬停态 */
+  --destructive-soft: 0 15% 14%;          /* 危险色浅底 */
+  --success: 142 69% 30%;
+  --success-foreground: 0 0% 100%;
+  --success-soft: 145 80% 10%;
+  --warning: 43 96% 56%;
+  --warning-foreground: 30 50% 15%;
+  --warning-soft: 26 83% 14%;
+
+  /* === hex 变量别名（引用 HSL 变量，向后兼容） ===
+   * 这些变量无需在各主题中重复定义——
+   * 当主题覆盖 HSL 变量时，别名通过 CSS 变量引用自动更新。
+   */
+  --bg-color: hsl(var(--background));
+  --fg-color: hsl(var(--foreground));
+  --text-primary: hsl(var(--foreground));
+  --button-bg: hsl(var(--card));
+  --button-fg: hsl(var(--secondary-foreground));
+  --accent-color: hsl(var(--primary));
+  --accent-color-hover: hsl(var(--primary-hover));
+  --accent-color-light: hsl(var(--accent-soft));
+  --list-bg: hsl(var(--popover));
+  --list-fg: hsl(var(--popover-foreground));
+  --input-bg: hsl(var(--input));
+  --border-color: hsl(var(--border));
+  --hover-color: hsl(var(--muted));
+  --hover-color-strong: hsl(var(--accent));
+  --text-secondary: hsl(var(--secondary-text));
+  --text-muted: hsl(var(--muted-foreground));
+  --danger-color: hsl(var(--destructive));
+  --danger-color-hover: hsl(var(--destructive-hover));
+  --danger-color-light: hsl(var(--destructive-soft));
+  --success-color: hsl(var(--success));
+  --warning-color: hsl(var(--warning));
+  --bg-color-secondary: hsl(var(--muted));
+  --card-bg: hsl(var(--card));
+
+  /* === 技术变量（引用 HSL 变量，主题切换时自动跟随） === */
+  --white: hsl(0 0% 100%);
+  --shadow-color: rgba(0, 0, 0, 0.2);
+  /* WebView2 的滚动条伪元素对嵌套 var() 解析不稳定，必须使用最终颜色值。 */
+  --scrollbar-track: hsl(215 25% 20%);
+  --scrollbar-thumb: hsl(215 18% 48%);
+  --scrollbar-thumb-hover: hsl(213 94% 68%);
+  --login-prompt-bg-start: hsl(var(--card));
+  --login-prompt-bg-end: hsl(var(--muted));
+  --active-overlay-color: hsl(var(--primary) / 0.12);
+
+  /* === JSON 语法高亮 token（用于 JsonTreeNode 组件） ===
+   * 仅保留实际被引用的变量；key/boolean/null 使用语义变量替代。
+   */
+  --json-string-color: hsl(142 71% 35%);
+  --json-number-color: hsl(38 92% 42%);
+
+  /* === 阴影 token === */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* === 环形描边 token（focus 高亮，语义不同于投影） === */
+  --ring-shadow: 0 0 0 1px var(--accent-color);
+  --ring-shadow-strong: 0 0 0 2px var(--accent-color);
+  --ring-shadow-light: 0 0 0 1px var(--accent-color-light);
+
+  /* === 过渡 token === */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* === 圆角 token === */
+  --radius: 0.5rem;
+  --border-radius-tiny: 3px;
+  --border-radius: 8px;
+  --border-radius-small: 4px;
+  --border-radius-medium: 6px;
+  --border-radius-large: 12px;
+
+  /* === z-index 分层 token ===
+   * 注：--z-base / --z-sticky / --z-modal 为预留层位，当前未被引用，
+   * 保留以备后续 modal/sticky 场景使用，避免重排现有层序
+   */
+  --z-base: 1;            /* 预留：基础层 */
+  --z-panel: 5;
+  --z-bar: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;        /* 预留：粘性定位 */
+  --z-modal: 1000;        /* 预留：模态弹层 */
+  --z-overlay: 9999;
+
+  /* === 间距 token（完整阶梯） ===
+   * 主阶梯：2xs / xs / sm / md / lg / xl / 2xl / 3xl
+   * 中间值：用 -m 后缀（middle）表示介于两个相邻主阶梯之间
+   */
+  --spacing-2xs: 2px;        /* 极小间距：icon 内部、细微分隔 */
+  --spacing-xs: 4px;         /* 小间距 */
+  --spacing-xs-m: 6px;       /* xs 与 sm 中间 */
+  --spacing-sm: 8px;         /* 默认小间距 */
+  --spacing-sm-m: 10px;      /* sm 与 md 中间 */
+  --spacing-md: 12px;        /* 默认中间距 */
+  --spacing-md-m: 14px;      /* md 与 lg 中间 */
+  --spacing-lg: 16px;        /* 默认大间距 */
+  --spacing-lg-m: 20px;      /* lg 与 xl 中间 */
+  --spacing-xl: 24px;        /* 大间距 */
+  --spacing-xl-m: 30px;      /* xl 与 2xl 中间 */
+  --spacing-2xl: 32px;       /* 更大间距 */
+  --spacing-3xl: 40px;       /* 容器外边距 */
+
+  /* === 尺寸 token === */
+  --panel-header-height: 36px;    /* 标准栏高（标题栏、状态栏、面板头部、列表项） */
+  --icon-btn-size: 28px;
+  --icon-btn-size-sm: 24px;
+
+  /* === 字体 token === */
+  --font-mono: 'Consolas', 'Monaco', 'Courier New', monospace;
+
+  /* === 字号 token ===
+   * 与 Tailwind/shadcn 字号语义对齐，便于跨组件复用
+   */
+  --font-size-2xs: 10px;     /* 角标、徽章数字 */
+  --font-size-xs: 11px;      /* 辅助提示、超小字 */
+  --font-size-sm: 12px;      /* 表单标签、次级文字 */
+  --font-size-md: 13px;      /* 默认正文（应用主字号） */
+  --font-size-base: 14px;    /* 基准字号（根 html） */
+  --font-size-lg: 16px;      /* 标题、强调文字 */
+  --font-size-xl: 20px;      /* 大标题 */
+  --font-size-2xl: 24px;     /* 页面主标题、大图标 */
+  --font-size-3xl: 48px;     /* 展示字号（头像、登录图标） */
+  --font-size-4xl: 64px;     /* 大展示字号（应用 Logo） */
+
+  /* === 行高 token ===
+   * 无单位相对值，随 font-size 缩放
+   */
+  --line-height-tight: 1.3;     /* 标题、单行文字 */
+  --line-height-normal: 1.5;    /* 正文默认 */
+  --line-height-relaxed: 1.6;   /* 多行正文、提示文字 */
+
+  /* === 字重 token ===
+   * 统一管理 font-weight，避免 bold 关键字与数值混用
+   */
+  --font-weight-light: 300;       /* 次要辅助文字 */
+  --font-weight-regular: 400;     /* 正文默认 */
+  --font-weight-medium: 500;      /* 强调标签、分类名 */
+  --font-weight-semibold: 600;    /* 标题、变量名 */
+
+  /* === 边框宽度 token ===
+   * 统一管理 border-width，避免 2px/3px 硬编码
+   */
+  --border-width-thin: 1px;       /* 默认边框 */
+  --border-width-thick: 2px;      /* 强调边框（默认输出项、聚焦态） */
+  --border-width-accent: 3px;     /* 重强调边框（激活指示条） */
+
+  /* === 遮罩层颜色 === */
+  --overlay-color: rgba(0, 0, 0, 0.8);
+}
+
+/* ============================================================
+ * Dark 暗色主题
+ * ============================================================ */
+.theme-dark {
+  color-scheme: dark;
+  background: transparent;
+
+  /* HSL 色彩变量 */
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+  --card: 217 33% 17%;
+  --card-foreground: 210 40% 98%;
+  --popover: 217 33% 17%;
+  --popover-foreground: 214 32% 91%;
+  --primary: 213 94% 68%;
+  --primary-foreground: 222 47% 11%;
+  --secondary: 217 33% 17%;
+  --secondary-foreground: 213 27% 84%;
+  --muted: 215 25% 27%;
+  --muted-foreground: 215 20% 72%;
+  --accent: 215 19% 35%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 72% 48%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 215 25% 27%;
+  --input: 215 25% 27%;
+  --ring: 213 94% 68%;
+
+  /* 扩展 HSL 变量 */
+  --primary-hover: 217 91% 60%;
+  --accent-soft: 224 64% 33%;
+  --accent-soft-foreground: 0 0% 100%;
+  --border-light: 215 19% 35%;
+  --secondary-text: 214 32% 91%;
+  --destructive-hover: 0 72% 48%;
+  --destructive-soft: 0 15% 14%;
+  --success: 142 69% 30%;
+  --success-foreground: 0 0% 100%;
+  --success-soft: 145 80% 10%;
+  --warning: 43 96% 56%;
+  --warning-foreground: 30 50% 15%;
+  --warning-soft: 26 83% 14%;
+
+  /* hex 变量别名（显式定义，确保本作用域内正确解析） */
+  --bg-color: hsl(var(--background));
+  --fg-color: hsl(var(--foreground));
+  --text-primary: hsl(var(--foreground));
+  --button-bg: hsl(var(--card));
+  --button-fg: hsl(var(--secondary-foreground));
+  --accent-color: hsl(var(--primary));
+  --accent-color-hover: hsl(var(--primary-hover));
+  --accent-color-light: hsl(var(--accent-soft));
+  --list-bg: hsl(var(--popover));
+  --list-fg: hsl(var(--popover-foreground));
+  --input-bg: hsl(var(--input));
+  --border-color: hsl(var(--border));
+  --hover-color: hsl(var(--muted));
+  --hover-color-strong: hsl(var(--accent));
+  --text-secondary: hsl(var(--secondary-text));
+  --text-muted: hsl(var(--muted-foreground));
+  --danger-color: hsl(var(--destructive));
+  --danger-color-hover: hsl(var(--destructive-hover));
+  --danger-color-light: hsl(var(--destructive-soft));
+  --success-color: hsl(var(--success));
+  --warning-color: hsl(var(--warning));
+  --bg-color-secondary: hsl(var(--muted));
+  --card-bg: hsl(var(--card));
+
+  /* 技术变量（仅覆盖与默认主题不同的部分；scrollbar/tooltip/login-prompt 等跟随 HSL 变量自动更新） */
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --scrollbar-track: hsl(215 25% 20%);
+  --scrollbar-thumb: hsl(215 18% 48%);
+  --scrollbar-thumb-hover: hsl(213 94% 68%);
+
+  /* 阴影 token（暗色主题阴影更深） */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+}
+
+/* ============================================================
+ * Forest 墨绿 - 自然·沉稳 - 深森林绿
+ * ============================================================ */
+.theme-forest {
+  color-scheme: light;
+  background: transparent;
+
+  /* HSL 色彩变量 */
+  --background: 120 15% 93%;
+  --foreground: 140 25% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 140 25% 14%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 142 22% 18%;
+  --primary: 142 45% 26%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 120 18% 88%;
+  --secondary-foreground: 140 20% 30%;
+  --muted: 120 18% 88%;
+  --muted-foreground: 135 12% 38%;
+  --accent: 120 14% 82%;
+  --accent-foreground: 140 25% 14%;
+  --destructive: 0 60% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 120 14% 82%;
+  --input: 120 14% 82%;
+  --ring: 142 45% 26%;
+
+  /* 扩展 HSL 变量 */
+  --primary-hover: 144 50% 20%;
+  --accent-soft: 140 38% 91%;
+  --accent-soft-foreground: 145 30% 24%;
+  --border-light: 120 18% 88%;
+  --secondary-text: 140 20% 30%;
+  --destructive-hover: 0 60% 48%;
+  --destructive-soft: 5 55% 94%;
+  --success: 142 50% 30%;
+  --success-foreground: 0 0% 100%;
+  --success-soft: 140 45% 92%;
+  --warning: 32 95% 44%;
+  --warning-foreground: 30 50% 15%;
+  --warning-soft: 48 96% 89%;
+
+  /* hex 变量别名（显式定义，确保本作用域内正确解析） */
+  --bg-color: hsl(var(--background));
+  --fg-color: hsl(var(--foreground));
+  --text-primary: hsl(var(--foreground));
+  --button-bg: hsl(var(--card));
+  --button-fg: hsl(var(--secondary-foreground));
+  --accent-color: hsl(var(--primary));
+  --accent-color-hover: hsl(var(--primary-hover));
+  --accent-color-light: hsl(var(--accent-soft));
+  --list-bg: hsl(var(--popover));
+  --list-fg: hsl(var(--popover-foreground));
+  --input-bg: hsl(var(--input));
+  --border-color: hsl(var(--border));
+  --hover-color: hsl(var(--muted));
+  --hover-color-strong: hsl(var(--accent));
+  --text-secondary: hsl(var(--secondary-text));
+  --text-muted: hsl(var(--muted-foreground));
+  --danger-color: hsl(var(--destructive));
+  --danger-color-hover: hsl(var(--destructive-hover));
+  --danger-color-light: hsl(var(--destructive-soft));
+  --success-color: hsl(var(--success));
+  --warning-color: hsl(var(--warning));
+  --bg-color-secondary: hsl(var(--muted));
+  --card-bg: hsl(var(--card));
+
+  /* 技术变量（仅覆盖与默认主题不同的部分；scrollbar/tooltip/login-prompt 等跟随 HSL 变量自动更新） */
+  --shadow-color: rgba(40, 70, 40, 0.15);
+  /* 原生滚动条必须保持足够对比度；border 与 muted 在此主题中过于接近，
+     WebView2 中会呈现为白色轨道且几乎看不到滑块。 */
+  --scrollbar-track: hsl(120 16% 84%);
+  --scrollbar-thumb: hsl(142 28% 43%);
+  --scrollbar-thumb-hover: hsl(142 45% 26%);
+}
+
+/* ============================================================
+ * Twilight 暮光 - 深邃·梦幻 - 暮色紫蓝
+ * ============================================================ */
+.theme-twilight {
+  color-scheme: dark;
+  background: transparent;
+
+  /* HSL 色彩变量 */
+  --background: 240 30% 10%;
+  --foreground: 220 30% 92%;
+  --card: 235 28% 15%;
+  --card-foreground: 220 30% 92%;
+  --popover: 235 28% 15%;
+  --popover-foreground: 220 24% 88%;
+  --primary: 250 70% 72%;
+  --primary-foreground: 240 30% 10%;
+  --secondary: 235 24% 18%;
+  --secondary-foreground: 220 24% 84%;
+  --muted: 235 22% 22%;
+  --muted-foreground: 220 16% 65%;
+  --accent: 235 22% 28%;
+  --accent-foreground: 220 30% 92%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 235 22% 24%;
+  --input: 235 22% 24%;
+  --ring: 250 70% 72%;
+
+  /* 扩展 HSL 变量 */
+  --primary-hover: 248 65% 78%;
+  --accent-soft: 245 40% 30%;
+  --accent-soft-foreground: 0 0% 100%;
+  --border-light: 235 24% 28%;
+  --secondary-text: 220 24% 84%;
+  --destructive-hover: 0 70% 50%;
+  --destructive-soft: 0 30% 16%;
+  --success: 142 55% 30%;
+  --success-foreground: 0 0% 100%;
+  --success-soft: 145 45% 14%;
+  --warning: 43 90% 60%;
+  --warning-foreground: 30 50% 10%;
+  --warning-soft: 30 60% 14%;
+
+  /* hex 变量别名（显式定义，确保本作用域内正确解析） */
+  --bg-color: hsl(var(--background));
+  --fg-color: hsl(var(--foreground));
+  --text-primary: hsl(var(--foreground));
+  --button-bg: hsl(var(--card));
+  --button-fg: hsl(var(--secondary-foreground));
+  --accent-color: hsl(var(--primary));
+  --accent-color-hover: hsl(var(--primary-hover));
+  --accent-color-light: hsl(var(--accent-soft));
+  --list-bg: hsl(var(--popover));
+  --list-fg: hsl(var(--popover-foreground));
+  --input-bg: hsl(var(--input));
+  --border-color: hsl(var(--border));
+  --hover-color: hsl(var(--muted));
+  --hover-color-strong: hsl(var(--accent));
+  --text-secondary: hsl(var(--secondary-text));
+  --text-muted: hsl(var(--muted-foreground));
+  --danger-color: hsl(var(--destructive));
+  --danger-color-hover: hsl(var(--destructive-hover));
+  --danger-color-light: hsl(var(--destructive-soft));
+  --success-color: hsl(var(--success));
+  --warning-color: hsl(var(--warning));
+  --bg-color-secondary: hsl(var(--muted));
+  --card-bg: hsl(var(--card));
+
+  /* 技术变量（仅覆盖与默认主题不同的部分；scrollbar/tooltip/login-prompt 等跟随 HSL 变量自动更新） */
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --scrollbar-track: hsl(238 24% 18%);
+  --scrollbar-thumb: hsl(246 26% 48%);
+  --scrollbar-thumb-hover: hsl(250 70% 72%);
+
+  /* 阴影 token（深色主题阴影更深） */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+}
+
+/* ============================================================
+ * Deep Sea 深海 - 深邃·宁静 - 深海青绿
+ *
+ * 配色基于四色基底：
+ *   #0e3033 背景  /  #144443 卡片  /  #5c838c 主色  /  #c5cad5 前景
+ * ============================================================ */
+.theme-deepsea {
+  color-scheme: dark;
+  background: transparent;
+
+  /* HSL 色彩变量 */
+  --background: 185 57% 13%;            /* #0e3033 */
+  --foreground: 221 16% 80%;            /* #c5cad5 */
+  --card: 179 55% 17%;                  /* #144443 */
+  --card-foreground: 221 16% 80%;       /* #c5cad5 */
+  --popover: 179 55% 17%;               /* #144443 */
+  --popover-foreground: 221 16% 80%;    /* #c5cad5 */
+  --primary: 191 21% 45%;               /* #5c838c */
+  --primary-foreground: 221 16% 80%;    /* #c5cad5 */
+  --secondary: 179 55% 17%;             /* #144443 */
+  --secondary-foreground: 221 16% 80%;  /* #c5cad5 */
+  --muted: 182 40% 20%;                 /* 介于背景与卡片之间 */
+  --muted-foreground: 195 14% 62%;      /* 前景降亮，次级文字 */
+  --accent: 191 21% 45%;                /* 主色青绿 */
+  --accent-foreground: 221 16% 80%;     /* #c5cad5 */
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 182 35% 23%;                /* 卡片稍亮的边框 */
+  --input: 182 35% 23%;
+  --ring: 191 21% 45%;                  /* #5c838c */
+
+  /* 扩展 HSL 变量 */
+  --primary-hover: 191 28% 52%;         /* 主色悬停态（提亮） */
+  --accent-soft: 188 26% 28%;           /* 主色浅底（选中态/高亮背景） */
+  --accent-soft-foreground: 221 16% 90%;
+  --border-light: 182 30% 28%;          /* 更轻的边框色 */
+  --secondary-text: 215 16% 72%;        /* 次级文字色 */
+  --destructive-hover: 0 70% 55%;
+  --destructive-soft: 0 30% 16%;
+  --success: 142 55% 30%;
+  --success-foreground: 0 0% 100%;
+  --success-soft: 145 45% 14%;
+  --warning: 43 90% 60%;
+  --warning-foreground: 30 50% 10%;
+  --warning-soft: 30 60% 14%;
+
+  /* hex 变量别名（显式定义，确保本作用域内正确解析） */
+  --bg-color: hsl(var(--background));
+  --fg-color: hsl(var(--foreground));
+  --text-primary: hsl(var(--foreground));
+  --button-bg: hsl(var(--card));
+  --button-fg: hsl(var(--secondary-foreground));
+  --accent-color: hsl(var(--primary));
+  --accent-color-hover: hsl(var(--primary-hover));
+  --accent-color-light: hsl(var(--accent-soft));
+  --list-bg: hsl(var(--popover));
+  --list-fg: hsl(var(--popover-foreground));
+  --input-bg: hsl(var(--input));
+  --border-color: hsl(var(--border));
+  --hover-color: hsl(var(--muted));
+  --hover-color-strong: hsl(var(--accent));
+  --text-secondary: hsl(var(--secondary-text));
+  --text-muted: hsl(var(--muted-foreground));
+  --danger-color: hsl(var(--destructive));
+  --danger-color-hover: hsl(var(--destructive-hover));
+  --danger-color-light: hsl(var(--destructive-soft));
+  --success-color: hsl(var(--success));
+  --warning-color: hsl(var(--warning));
+  --bg-color-secondary: hsl(var(--muted));
+  --card-bg: hsl(var(--card));
+
+  /* 技术变量（仅覆盖与默认主题不同的部分；scrollbar/tooltip/login-prompt 等跟随 HSL 变量自动更新） */
+  --shadow-color: rgba(0, 20, 25, 0.45);
+  --scrollbar-track: hsl(184 42% 17%);
+  --scrollbar-thumb: hsl(188 28% 43%);
+  --scrollbar-thumb-hover: hsl(191 45% 62%);
+
+  /* 阴影 token（深色主题阴影更深） */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+}
